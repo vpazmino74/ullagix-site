@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ULLAGIX — Cargo Blending &amp; Loss Control</title>
-<meta name="description" content="ULLAGIX is a tanker loading and discharging system for cargo surveyors and loading masters: loading plans, vessel plans, blend calculations, progress updates, ullage, VEF, line displacement and detailed cargo reports — ASTM D1250 / API MPMS 11.1.">
+<meta name="description" content="ULLAGIX is a tanker loading and discharging system for cargo surveyors and loading masters: loading plans, vessel plans, blend calculations, progress updates, shore tanks and meters, ullage, VEF, line displacement, voyage analysis and detailed cargo reports — ASTM D1250 / API MPMS 11.1.">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:title" content="ULLAGIX — Cargo Blending &amp; Loss Control">
@@ -34,12 +34,20 @@ nav a.cta{background:var(--navy);color:#fff;padding:9px 18px;border-radius:8px}
 section{padding:84px 0}
 h2{font-size:34px;margin:0 0 10px;letter-spacing:-.3px;color:var(--navy)}
 .sub{color:var(--muted);font-size:18px;max-width:700px;margin:0 0 44px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
 .card{border:1px solid var(--line);border-radius:14px;padding:24px;background:#fff}
 .card .ic{width:42px;height:42px;border-radius:10px;background:#eef4ff;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:14px}
 .card h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
 .card p{margin:0;color:var(--muted);font-size:15px}
 .alt{background:var(--bg)}
+.split.pic{grid-template-columns:1.25fr 1fr}
+.grp{margin:38px 0 14px;font-size:20px;color:var(--navy);padding-left:12px;border-left:4px solid var(--gold);line-height:1.3}
+.sub + .grp{margin-top:0}
+.tour{width:100%;max-width:960px;aspect-ratio:16/10;display:block;margin:0 auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(13,42,90,.16);background:#0d2a5a}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 32px}
+.news div{border-top:3px solid var(--gold);padding-top:12px}
+.news b{display:block;color:var(--navy);font-size:17px;margin-bottom:4px}
+.news small{color:var(--muted);font-size:15px;display:block;line-height:1.55}
 .split{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center}
 .split img,.split video{width:100%;display:block;background:#fff;border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(13,42,90,.12)}
 .split ul{padding:0;list-style:none;margin:20px 0 0}
@@ -53,68 +61,115 @@ h2{font-size:34px;margin:0 0 10px;letter-spacing:-.3px;color:var(--navy)}
 .contact h2{color:#fff}
 .contact p{color:#c9d6ea;font-size:18px;max-width:620px;margin:0 auto 28px}
 footer{background:#081a3a;color:#8fa3c2;font-size:13px;padding:26px 0;text-align:center}
-@media(max-width:820px){nav a:not(.cta){display:none}.split{grid-template-columns:1fr}.hero{padding-top:56px}}
+@media(max-width:820px){nav a:not(.cta){display:none}.split,.split.pic{grid-template-columns:1fr}.hero{padding-top:56px}}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="wrap">
   <a href="#"><img src="img/logo.png" alt="ULLAGIX — Cargo Blending &amp; Loss Control"></a>
-  <nav><a href="#features">Features</a><a href="#how">How it works</a><a href="#standards">Standards</a><a class="cta" href="#contact">Contact</a></nav>
+  <nav><a href="#features">Features</a><a href="#tour">Guided tour</a><a href="#new">What's new</a><a href="#how">How it works</a><a href="#standards">Standards</a><a class="cta" href="#contact">Contact</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
   <h1>From the cargo plan to the final cargo report — <span>in one program.</span></h1>
-  <p class="lead">ULLAGIX is a tanker loading &amp; discharging system built by a working cargo surveyor. Plan the loading or discharge, follow it live, check the vessel and shore figures and hand the client a complete, professional report.</p>
-  <div class="btns"><a class="btn-gold" href="#contact">Request a demo</a><a class="btn-ghost" href="#features">See what it does</a></div>
-  <div class="badges"><span>ASTM D1250 / API MPMS 11.1</span><span>API MPMS 12.3 blending</span><span>API MPMS 17.5 · 17.6 · 17.8</span><span>Mac · Windows</span></div>
+  <p class="lead">ULLAGIX is a tanker loading &amp; discharging system built by a working cargo surveyor. Plan the loading or discharge, follow it live, know what to do when a tank is off the plan, check the vessel and shore figures and hand the client a complete, professional report.</p>
+  <div class="btns"><a class="btn-gold" href="#contact">Request a demo</a><a class="btn-ghost" href="#tour">Watch the guided tour</a></div>
+  <div class="badges"><span>ASTM D1250 / API MPMS 11.1</span><span>API MPMS 12.3 blending</span><span>API MPMS 17 marine measurement</span><span>U.S. or metric units</span><span>Mac · Windows</span></div>
   <img class="shot" src="img/home.jpg" alt="ULLAGIX job home with the loading summary">
 </div></div>
 
 <section id="features"><div class="wrap">
   <h2>Everything the loading and discharge need</h2>
   <p class="sub">Each page feeds the next — enter the job once and the plan, the live figures and the reports stay in step.</p>
+  <h3 class="grp">Before the operation</h3>
   <div class="grid">
-    <div class="card"><div class="ic">📋</div><h3>Cargo Loading Plan</h3><p>Shore tanks, lines, parcels, line pushes and butane injection, step by step — printed or exported to Excel.</p></div>
-    <div class="card"><div class="ic">🧪</div><h3>Blend Calc &amp; shrinkage</h3><p>Blend API and temperature per parcel, with API MPMS 12.3 shrinkage flagged when it is significant.</p></div>
-    <div class="card"><div class="ic">🚢</div><h3>Vessel Plan</h3><p>Tank-by-tank stowage in m³ for each step, with ship stops, line clears and ullage checks.</p></div>
-    <div class="card"><div class="ic">⏱️</div><h3>Progress Update</h3><p>Live loaded quantity, rates, tank switches and ETC — and the email update written for you.</p></div>
-    <div class="card"><div class="ic">📏</div><h3>Ullage, Shore &amp; Stops</h3><p>Ullage reports, shore quantities and stop calculations with the terminal strapping tables built in.</p></div>
-    <div class="card"><div class="ic">🔁</div><h3>Line Displacement</h3><p>API MPMS 17.6 tolerance by gauging method, times from the time log, and a guided second LD by agreed quantity (minimum 100 % of the line capacity) when the first is out of tolerance.</p></div>
-    <div class="card"><div class="ic">⚖️</div><h3>VEF with data check</h3><p>Vessel experience factor with automatic flags for wrong units, duplicates, dates and gross errors.</p></div>
-    <div class="card"><div class="ic">⚓</div><h3>Discharge jobs</h3><p>Discharge plan, pumping record, in-transit difference and outturn, with the receiving shore tanks.</p></div>
-    <div class="card"><div class="ic">🔍</div><h3>OBQ / ROB &amp; tank inspection</h3><p>OBQ and ROB reports per grade, slop report and the pre-loading tank inspection (API MPMS 17.8).</p></div>
-    <div class="card"><div class="ic">📊</div><h3>Voyage Analysis &amp; Trends</h3><p>Voyage analysis report (API MPMS 17.5) and shore performance trends across your saved jobs.</p></div>
-    <div class="card"><div class="ic">✉️</div><h3>Laytime, SOF &amp; Letters of Protest</h3><p>Laytime and Statement of Facts from the time log, and protest and reserve letters filled from the job's figures — the program lists the ones the job calls for.</p></div>
-    <div class="card"><div class="ic">📑</div><h3>Detailed Cargo Report</h3><p>Plans, sequence of events, delays, ullage and line verification in one report — marked PRELIMINARY or FINAL, with plan revisions and Excel downloads.</p></div>
+    <div class="card"><div class="ic">📋</div><h3>Cargo Loading Plan</h3><p>Shore tanks, lines, parcels, line pushes and butane injection, step by step. Revisions are recorded with what changed.</p></div>
+    <div class="card"><div class="ic">🧪</div><h3>Blend Calc &amp; shrinkage</h3><p>API and temperature of each parcel, API MPMS 12.3 shrinkage, and the 98 % tank fill check against the stowage plan.</p></div>
+    <div class="card"><div class="ic">🚢</div><h3>Vessel Plan</h3><p>Tank-by-tank m³ for each step, with ship stops, line clears and what every shore line holds at each step.</p></div>
+  </div>
+  <h3 class="grp">During the operation</h3>
+  <div class="grid">
+    <div class="card"><div class="ic">🧭</div><h3>What to do next</h3><p>Enter what is really in the ship tanks after a step. ULLAGIX says which tank is off, and the new stops to send.</p></div>
+    <div class="card"><div class="ic">⏱️</div><h3>Progress Update</h3><p>Rates, delays, tank switches and ETC of every step, a loading rate check, and the email update written for you.</p></div>
+    <div class="card"><div class="ic">📏</div><h3>Shore tanks, meters &amp; stops</h3><p>Stop gauges and shore quantities from the strapping tables, or from the terminal's meter ticket, checked again by the program.</p></div>
+    <div class="card"><div class="ic">🌡️</div><h3>Ullage Report &amp; equipment</h3><p>Ship tanks with interpolation of the ship's tables, and a record of the gauging instruments and their checks.</p></div>
+    <div class="card"><div class="ic">🔁</div><h3>Line Displacement</h3><p>API MPMS 17.6 tolerance by gauging method, and a guided second LD when the first is out of tolerance.</p></div>
+    <div class="card"><div class="ic">🔍</div><h3>OBQ / ROB &amp; tank inspection</h3><p>OBQ and ROB by grade, slop report and the pre-loading tank inspection (API MPMS 17.8).</p></div>
+  </div>
+  <h3 class="grp">After the operation</h3>
+  <div class="grid">
+    <div class="card"><div class="ic">⚖️</div><h3>VEF with data check</h3><p>Reads the ship's list from Excel or PDF and flags wrong units, duplicates, dates and gross errors.</p></div>
+    <div class="card"><div class="ic">📊</div><h3>Voyage Analysis</h3><p>Bill of Lading against ship, line by line (API MPMS 17.5), with a plain explanation of each grade's difference.</p></div>
+    <div class="card"><div class="ic">🧾</div><h3>Quantity Report</h3><p>One page per grade: shore and vessel figures side by side in barrels, gallons, tons, m³ and litres.</p></div>
+    <div class="card"><div class="ic">📑</div><h3>Detailed Cargo Report</h3><p>Plans, events, delays, ullage and line verification in one report, marked PRELIMINARY or FINAL.</p></div>
+    <div class="card"><div class="ic">⚓</div><h3>Laytime, SOF &amp; Letters of Protest</h3><p>Laytime and Statement of Facts from the time log. The program lists the letters the job calls for.</p></div>
+    <div class="card"><div class="ic">✉️</div><h3>Client emails</h3><p>Arrival, progress and departure emails filled from the job, ready to paste into Outlook or Gmail.</p></div>
+  </div>
+  <h3 class="grp">Every kind of job</h3>
+  <div class="grid">
+    <div class="card"><div class="ic">🔄</div><h3>Discharge jobs</h3><p>Discharge plan, pumping record, in-transit difference and outturn, with the receiving shore tanks.</p></div>
+    <div class="card"><div class="ic">⛽</div><h3>Discharge and reload</h3><p>One job, one time log and one laytime. What stays on board becomes the start of the reload.</p></div>
+    <div class="card"><div class="ic">📈</div><h3>Trends</h3><p>Rates, differences and delays across your jobs, and cargo and ambient temperature by month for each loading port.</p></div>
   </div>
 </div></section>
 
-<section class="alt" id="how"><div class="wrap split">
+<section class="alt" id="tour"><div class="wrap">
+  <h2>Take the guided tour</h2>
+  <p class="sub">One loading job in nine steps, from the job details to the final cargo report. The same tour is inside the program. No sound.</p>
+  <video class="tour" src="img/tour.mp4" poster="img/tour-poster.jpg" controls muted playsinline preload="none" aria-label="Guided tour of ULLAGIX in nine steps"></video>
+</div></section>
+
+<section id="new"><div class="wrap">
+  <h2>What's new</h2>
+  <p class="sub">The latest additions to the program.</p>
+  <div class="news">
+    <div><b>Shore meters</b><small>Type the terminal's meter ticket. ULLAGIX works the net out again and says if it does not agree.</small></div>
+    <div><b>Gain and loss explained</b><small>How much of the ship and shore difference the temperatures explain, on screen, in print or in the departure email.</small></div>
+    <div><b>Check before you lock</b><small>One list of everything still missing or out of limits, with a button to each page.</small></div>
+    <div><b>The standard on every page</b><small>Each measurement page names the API MPMS chapter that supports it.</small></div>
+    <div><b>U.S. or metric</b><small>API, °F and barrels, or density at 15 °C, °C and m³, chosen for each job.</small></div>
+    <div><b>Your own terminals</b><small>Add any terminal with its lines, and upload its tank tables from Excel, CSV or PDF.</small></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap split pic">
+  <img src="img/next.jpg" alt="ULLAGIX box What to do next, with the tank that is over and the new stops to send">
+  <div>
+    <h2>When a tank is off the plan</h2>
+    <p class="sub" style="margin-bottom:0">After each step, type the ship's figures. If nothing has to change, ULLAGIX says so. If something does, it gives the new stops.</p>
+    <ul><li>Every tank keeps its planned share of each shore tank</li><li>Your plan stays in use until you accept the new one</li><li>Shows how much of each ship tank came from each shore tank</li></ul>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap split">
   <div>
     <h2>See the plan before it happens</h2>
     <p class="sub" style="margin-bottom:0">The plan animation shows the cargo flowing from each shore tank, through the terminal lines and manifold, into the ship's tanks — product switches and line pushes included.</p>
-    <ul><li>Built from your own loading and vessel plans</li><li>Ideal for the pre-transfer meeting with the Chief Officer</li><li>Profile and plan view of the vessel, filled to 95 %</li></ul>
+    <ul><li>Built from your own loading and vessel plans</li><li>Ideal for the pre-transfer meeting with the Chief Officer</li><li>Can be saved as a video and sent by email</li><li>Profile and plan view of the vessel, filled to 95 %</li></ul>
   </div>
   <video src="img/demo.mp4" poster="img/demo-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="ULLAGIX plan animation demo"></video>
 </div></section>
 
-<section><div class="wrap split">
-  <img src="img/vplan.jpg" alt="ULLAGIX Vessel Plan">
+<section class="alt"><div class="wrap split pic">
+  <img src="img/summary.jpg" alt="ULLAGIX cargo reconciliation, shore against vessel">
   <div>
     <h2>Your figures, your data</h2>
     <p class="sub" style="margin-bottom:0">ULLAGIX installs on Mac or Windows like any other program and works offline on board and at the terminal.</p>
-    <ul><li>Jobs saved in an encrypted data file you control</li><li>PDF printouts with your company letterhead</li><li>Each computer activated for its user — your team's copies stay under your control</li><li>Guided tour with a complete example job</li></ul>
+    <ul><li>Jobs saved in an encrypted data file you control</li><li>PDF printouts with your company letterhead</li><li>Each computer activated for its user — your team's copies stay under your control</li><li>Guided tour, example job and an illustrated user guide included</li></ul>
   </div>
 </div></section>
 
-<section class="alt" id="standards"><div class="wrap">
+<section id="standards"><div class="wrap">
   <h2>Built on industry standards</h2>
   <p class="sub">Calculations follow the measurement standards used for custody transfer.</p>
   <div class="std">
     <div><b>ASTM D1250 / API MPMS 11.1</b><small>Volume correction factors, with the standard's rounding</small></div>
     <div><b>API MPMS 12.3</b><small>Volumetric shrinkage when blending</small></div>
     <div><b>API MPMS 17.6</b><small>Line fullness — line displacement and its tolerance</small></div>
+    <div><b>API MPMS 17.9</b><small>Vessel experience factor</small></div>
+    <div><b>API MPMS 17.1 · 17.2 · 17.4</b><small>Marine cargo inspection, ship tanks, small quantities on board</small></div>
+    <div><b>API MPMS 3.1A · 7.2</b><small>Tank gauging and temperature, with the checks of the instruments</small></div>
     <div><b>API MPMS 17.5 / EI HM 64</b><small>Voyage analysis and reconciliation</small></div>
     <div><b>API MPMS 17.8</b><small>Pre-loading inspection of cargo tanks</small></div>
     <div><b>Terminal strapping tables</b><small>Built in for the terminals you work, with floating-roof critical zones</small></div>
@@ -127,6 +182,6 @@ footer{background:#081a3a;color:#8fa3c2;font-size:13px;padding:26px 0;text-align
   <div class="btns"><a class="btn-gold" href="mailto:info@ullagix.com?subject=ULLAGIX%20demo">info@ullagix.com</a></div>
 </div></section>
 
-<footer>ULLAGIX™ · Copyright © 2026 Capt. Vladimir A. Pazmino. All rights reserved.</footer>
+<footer>ULLAGIX™ · Copyright © 2026 ULLAGIX. All rights reserved.<br>API, ASTM and EI are named only to say which standards the calculations follow. ULLAGIX is an independent product and is not endorsed by them.</footer>
 </body>
 </html>
